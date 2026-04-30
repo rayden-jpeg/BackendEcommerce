@@ -1,3 +1,4 @@
+// src/main/java/com/example/demo/entity/Product.java
 package com.example.demo.entity;
 
 import java.math.BigDecimal;
@@ -5,26 +6,17 @@ import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
+@Data
 @Entity
 @Table(name = "products")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Product {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    // Tidak pakai @GeneratedValue — ID kita set manual dari DummyJSON
     private Long id;
 
     @Column(nullable = false)
@@ -39,14 +31,8 @@ public class Product {
     @Column(nullable = false)
     private Integer stock;
 
-    @Column
     private String category;
 
     @Column(name = "created_at")
-    private LocalDateTime createdAt;
-
-    @PrePersist
-    public void prePersist() {
-        this.createdAt = LocalDateTime.now();
-    }
+    private LocalDateTime createdAt = LocalDateTime.now();
 }

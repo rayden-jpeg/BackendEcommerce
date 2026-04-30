@@ -12,7 +12,7 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class AIService {
 
-    private String apiKey = "AIzaSyB7DyC95trEOKNEi7-vfRhGh0bWtCnnBK8"; 
+    private String apiKey = "AIzaSyCwSv-HufnF00HBEwwCFMSTKp2s_TzGrYY"; 
 
     public String askGemini(String prompt) {
         // Balik ke v1beta karena gemini-1.5-flash cuma ada di situ
